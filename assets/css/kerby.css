@@ -238,7 +238,6 @@ kbd {
 .kerby-prose dt { font-weight: 500; font-size: .95rem; }
 .kerby-prose dd { margin: 0; }
 .kerby-search[hidden], .kerby-reference-entries section[hidden] { display: none; }
-.kerby-map-hint { font-size: .85rem; color: var(--kb-muted); }
 .kerby-signal-map { margin: 1.2rem 0; border: 1px solid var(--kb-accent-line); border-radius: .6rem; background: var(--kb-panel); }
 .kerby-map-scroll { overflow-x: auto; overscroll-behavior-x: contain; border-radius: .6rem; }
 .kerby-map-scroll svg { display: block; width: 100%; min-width: 660px; }
