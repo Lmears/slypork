@@ -1,12 +1,18 @@
 # KerBy on slypork.net
 
-The product area has three destinations. Keep the distinction when adding material:
+Selling KerBy is the shop page's job: kerby.slypork.net, built from `marketing/shop/kerby/` in
+slypork-plugins. It has the pitch, the playable demo, the reviews, the price and a buyer's common
+questions. `/kerby/` redirects there (28 Nov 2026: the Overview had become a second copy of it).
+The docs here have two destinations. Keep the distinction when adding material:
 
 | Destination | Reader's question | What belongs here |
 | --- | --- | --- |
-| `/kerby/` — Overview | What is it, and would I use it? | Short introduction, current interface, core benefits, requirements, a buyer's common questions, launch sign-up, updates. |
-| `/kerby/learn/` — Learn | How do I use it, and what could I try? | Illustrated explanation and links to practical guides. The original product page's explanatory figures live here. |
+| `/kerby/learn/` — Learn | How do I use it, and what could I try? | The docs' home: the version and links to What's new, Install and Licence, the practical guides, then the illustrated tour, which opens on the whole interface. The original product page's explanatory figures live here. |
 | `/kerby/reference/` — Reference | What does this control do? | The wiki/reference layer: searchable topics, stable heading links, precise behaviour. |
+
+`/kerby/index.html` stays as the redirect: KerBy's release looks for the website by that file
+(`shared/scripts/site-release.sh`), and old links (the Instagram Story's `/kerby/#kerby-try`,
+`/kerby/#notifyForm`) still arrive at the shop page.
 
 Signal flow is a reference article at `/kerby/reference/signal-flow/`, linked prominently
 from Reference and from guides where routing explains the result. It is not a fourth
@@ -66,10 +72,11 @@ simplifying or redrawing the diagram.
 - `assets/js/kerby.js` owns the demo link, changelog loading and reference search.
   New functions should return early on pages without their controls.
 - The Buttondown signup is retired: buyers get Gumroad's update emails. Links already shared
-  to `/kerby/#notifyForm` land on the FAQ's "Are updates free?", which carries that id, and
+  to `/kerby/#notifyForm` land on the shop page, and
   `/kerby/check-inbox/` (Buttondown's old redirect target) now says updates come from Gumroad.
-- Every image KerBy draws itself is generated, not hand-made: the Overview's full captures
-  (`KerBy_*mode.png`, `KerBy_matrix_*`, `KerBy_duck_*`), `/plugins/`' card (`KerBy_wide_*`, the
+- Every image KerBy draws itself is generated, not hand-made: the full captures
+  (`KerBy_*mode.png`, which opens Learn's tour and is every page's preview image; `KerBy_matrix_*`
+  and `KerBy_duck_*`, on no page since the Overview went), `/plugins/`' card (`KerBy_wide_*`, the
   editor widened to the card's frame, as DucKy's is), every `kerby-learn/kerby-*` crop and strip, the `thumb-rates`, `thumb-duck` and `thumb-click` thumbnails, and Reference's PS5
   controller window. `scripts/site-images.py` in the plugin repo (KerBy folder) holds each as a
   recipe over the plugin's offscreen screenshot mode, and every release runs it against the
@@ -113,8 +120,8 @@ simplifying or redrawing the diagram.
   keyboard are hidden, and the scopes show one held bar. The Click crop uses the promo click,
   the sampled Wave crop the bass source sample (both in the script's samples folder), and the
   Glitch crop the More tab with Glitch at 50%, where the scope shows three clear rolls.
-- On the Overview, Learn tour and Reference, tab crops fill the column rather than serving at
-  half size, which would leave dead space on their right. The Overview's full captures keep one
+- On the Learn tour and Reference, tab crops fill the column rather than serving at
+  half size, which would leave dead space on their right. The full captures keep one
   interface scale. Header and bottom-bar strips and the Live/Draw selector crops serve at half
   size, the selector with CSS clipping away the surrounding panel background.
   `kerby-step-toggle` serves at 175px wide so the active, filled button stays at native size.
@@ -125,28 +132,27 @@ simplifying or redrawing the diagram.
   against the panel background.
 - New nested pages use root-relative assets and navigation. Shared logo hover and boid
   image loading also use root-relative paths so they work at any route depth.
-- Keep the version markers on `/kerby/`, and the changelog container on
-  `/kerby/whats-new/`. The plugin release scripts own the generated changelog and check for that
-  container there; the reference's review date is maintained separately. Do not move the
-  changelog without changing and verifying that integration.
-- Keep the Overview concise. New detail normally belongs in Learn or Reference, with a
-  contextual link from the Overview if it helps a first-time visitor.
+- Keep the version marker on `/kerby/learn/`, and the changelog container on
+  `/kerby/whats-new/`. The plugin release scripts (`KerBy/scripts/release-hooks.sh`) update the
+  one and own the generated changelog, and check for both; the reference's review date is
+  maintained separately. Do not move either without changing and verifying that integration.
+- Don't pitch in the docs. A claim about why KerBy is worth having belongs on the shop page;
+  Learn explains how it works and Reference what each control does.
 - Every KerBy page carries Open Graph and `twitter:card` tags so links shared in Discord,
   Instagram and video descriptions show a preview. `og:description` repeats the page's meta
   description; change both together. Describe audible results in preview text without
   assuming readers know interface labels such as Rate. A new page needs its own block
   with its own `og:url`.
 - KerBy's public name is `KerBy — Kick & Bass` (the author's choice, 28 Oct 2026), so search
-  doesn't read it as Kirby. It's the Overview's `<title>` (`KerBy — Kick & Bass | Slypork`) and
-  `og:title`, and its h1 holds the wordmark and the lead so the heading says the same. The other
-  pages keep `<Page> | KerBy | Slypork`.
+  doesn't read it as Kirby. The redirect at `/kerby/` keeps it as its `<title>` and `og:title`;
+  the shop page has its own. The docs pages keep `<Page> | KerBy | Slypork`.
 - The KerBy pages' CSP allows `media-src 'self'` for self-hosted audio and video, and
   `https://www.youtube-nocookie.com` in `frame-src` for embedded videos. Use the nocookie
   domain for YouTube embeds. A plain link to Gumroad needs no CSP change; Gumroad's overlay
   script would need `script-src` and `frame-src` entries, which is why it isn't allowed.
   `npm run check:security` checks media and iframe sources against the policy.
-- System requirements live on `/kerby/install/#requirements`, with a short copy in the
-  Overview hero and footer. They come from the plugin repository: `CMAKE_OSX_DEPLOYMENT_TARGET`
+- System requirements live on `/kerby/install/#requirements`, with short copies on the shop
+  page. They come from the plugin repository: `CMAKE_OSX_DEPLOYMENT_TARGET`
   and the universal build in `CMakeLists.txt`, the x64 Windows job, and JUCE's own minimum
   Windows version. Update all three places together.
 
@@ -180,7 +186,7 @@ only knob visible on every tab. Explain this core behaviour before examples such
 stutters or rhythmic variations. Explain Live and MIDI-clip Draw mode,
 and synthesis and samples, without promising a particular genre or limiting either voice.
 The developer's four-to-the-floor starting point and the user testing that prompted
-Draw mode belong in Learn as personal context, not as the overview's main use case. Ducking alone is not the novelty.
+Draw mode belong in Learn as personal context, not as the shop page's main use case. Ducking alone is not the novelty.
 
 Teach sound shaping with kick and bass in context; solo is a brief diagnostic aid.
 Duck is on by default. A short bass hit disappearing under the duck depends on its
@@ -196,9 +202,10 @@ short MIDI hits do not leave time for later bass pulses. Check note duration as 
 as the internal Length and Duck controls when explaining missing bass.
 
 Every KerBy page uses the same compact row above the neutral divider: small KerBy
-brand at left, Overview/Learn/Reference at right. Keep the bottom padding short;
-this row does not need the site's large page-title spacing. The overview repeats
-the brand at hero scale; articles use their own title below the divider. Callouts
+brand at left, linking to Learn, and Learn/Reference/Get KerBy ↗ at right, the last
+going to the shop page. Keep the bottom padding short;
+this row does not need the site's large page-title spacing. Articles use their own
+title below the divider. Callouts
 use the pink panel and accent side rule.
 When teaching from Init, describe its existing rates instead of asking readers to
 set those same defaults again.

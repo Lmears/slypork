@@ -81,7 +81,7 @@ function serve() {
 // text the full page width, and start each source page on a new sheet.
 const PRINT_CSS = `
     #boidCanvas, #controls, #container > header, .kerby-header, .kerby-back, .kerby-end-link,
-    .kerby-search, footer { display: none !important; }
+    .kerby-search, .kerby-preview figcaption, footer { display: none !important; }
     html, body { background: #fff !important; height: auto !important; overflow: visible !important; display: block !important; }
     #container { display: block !important; padding: 0 !important; max-width: none !important; }
     #content, .kerby-frame { padding: 0 !important; margin: 0 !important; max-width: none !important; }

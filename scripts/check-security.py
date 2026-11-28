@@ -38,12 +38,11 @@ class Page(HTMLParser):
                 words = part.split()
                 if words:
                     self.policy[words[0]] = words[1:]
-            kerby = self.path.relative_to(ROOT).as_posix() == "kerby/index.html"
             for directive, expected in {
                 "default-src": ["'none'"],
-                # The KerBy page runs the instrument's engine as WebAssembly (assets/kerby-demo).
-                # 'wasm-unsafe-eval' lets it compile that and nothing else: JavaScript eval stays blocked.
-                "script-src": ["'self'", "'wasm-unsafe-eval'", CLOUDFLARE] if kerby else ["'self'", CLOUDFLARE],
+                # No page runs WebAssembly since the KerBy Overview's demo went (28 Nov 2026): the
+                # demo is kerby.slypork.net's. A page that needs it again adds 'wasm-unsafe-eval' here.
+                "script-src": ["'self'", CLOUDFLARE],
                 "object-src": ["'none'"], "base-uri": ["'none'"],
                 "form-action": ["'none'"],
             }.items():
