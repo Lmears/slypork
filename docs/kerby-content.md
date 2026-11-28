@@ -69,7 +69,14 @@ simplifying or redrawing the diagram.
   every page. Update all copies when changing its destinations.
 - `assets/css/kerby.css` is served directly and owns the product area's styles.
   Existing utility styles still come from the committed Tailwind `output.css`.
-- `assets/js/kerby.js` owns the demo link, changelog loading and reference search.
+- `assets/js/kerby.js` owns changelog loading and reference search.
+- Some files here are on no page but are read by the shop page's build (`marketing/shop/kerby/`
+  in slypork-plugins) or served for it, so don't delete them as unused: `assets/kerby-demo/` (the
+  demo's markup in `demo.html`, `demo.css`, `demo.js`, the worklet, `engine.js`, `kerby.wasm` and
+  `silence.wav`, the demo's source; `kerby-engine*.js`, which Gumroad's copy loads through
+  jsDelivr), `assets/video/kerby-tour-*.mp4` (the shop page's tour and Gumroad's preview videos),
+  `kerby-learn/kerby-mode-{live,draw}-dark.webp` (the shop page's rhythm animations) and
+  `KerBy_matrix_*mode.png` (a Gumroad cover). They were the Overview's until it became the redirect.
   New functions should return early on pages without their controls.
 - The Buttondown signup is retired: buyers get Gumroad's update emails. Links already shared
   to `/kerby/#notifyForm` land on the shop page, and
