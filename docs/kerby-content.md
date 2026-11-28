@@ -7,7 +7,7 @@ The docs here have two destinations. Keep the distinction when adding material:
 
 | Destination | Reader's question | What belongs here |
 | --- | --- | --- |
-| `/kerby/learn/` — Learn | How do I use it, and what could I try? | The docs' home: the version and links to What's new, Install and Licence, the practical guides, then the illustrated tour, which opens on the whole interface. The original product page's explanatory figures live here. |
+| `/kerby/learn/` — Learn | How do I use it, and what could I try? | The docs' home: the practical guides, then the illustrated tour, which opens on the whole interface. Its footer, in the site's page-footer style, has the requirements and Install, the version and What's new, the licence, the bugs address and the title font's credit (Kiwi Soda is CC BY 4.0, and the KerBy wordmark in every page's header is set in it). The original product page's explanatory figures live here. |
 | `/kerby/reference/` — Reference | What does this control do? | The wiki/reference layer: searchable topics, stable heading links, precise behaviour. |
 
 `/kerby/index.html` stays as the redirect: KerBy's release looks for the website by that file
@@ -75,8 +75,8 @@ simplifying or redrawing the diagram.
   to `/kerby/#notifyForm` land on the shop page, and
   `/kerby/check-inbox/` (Buttondown's old redirect target) now says updates come from Gumroad.
 - Every image KerBy draws itself is generated, not hand-made: the full captures
-  (`KerBy_*mode.png`, which opens Learn's tour and is every page's preview image; `KerBy_matrix_*`
-  and `KerBy_duck_*`, on no page since the Overview went), `/plugins/`' card (`KerBy_wide_*`, the
+  (`KerBy_*mode.png`, which opens Learn's tour and is every page's preview image; `KerBy_matrix_*`,
+  on no page since the Overview went but still a Gumroad cover's source), `/plugins/`' card (`KerBy_wide_*`, the
   editor widened to the card's frame, as DucKy's is), every `kerby-learn/kerby-*` crop and strip, the `thumb-rates`, `thumb-duck` and `thumb-click` thumbnails, and Reference's PS5
   controller window. `scripts/site-images.py` in the plugin repo (KerBy folder) holds each as a
   recipe over the plugin's offscreen screenshot mode, and every release runs it against the

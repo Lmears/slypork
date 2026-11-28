@@ -195,7 +195,6 @@ kbd {
 .kerby-back { display: inline-block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--kb-muted); }
 .kerby-back:hover { text-decoration: underline; }
 .kerby-doc-meta { font-size: .75rem; color: var(--kb-muted); }
-.kerby-doc-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .kerby-changelog { padding-bottom: 1rem; }
 @media (min-width: 768px) {
     .kerby-changelog { padding-bottom: 2rem; }
