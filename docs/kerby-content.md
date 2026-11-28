@@ -7,7 +7,7 @@ The docs here have two destinations. Keep the distinction when adding material:
 
 | Destination | Reader's question | What belongs here |
 | --- | --- | --- |
-| `/kerby/learn/` — Learn | How do I use it, and what could I try? | The docs' home: the practical guides, then the illustrated tour, which opens on the whole interface. Its footer, in the site's page-footer style, has the requirements and Install, the version and What's new, the licence, the bugs address and the title font's credit (Kiwi Soda is CC BY 4.0, and the KerBy wordmark in every page's header is set in it). The original product page's explanatory figures live here. |
+| `/kerby/learn/` — Learn | How do I use it, and what could I try? | The docs' home: the practical guides, then the illustrated tour, which opens on the whole interface. Its footer, in the site's page-footer style, has What's new (named with the version, as the shop page's footer is), Install, Licence, the bugs address and the title font's credit (Kiwi Soda is CC BY 4.0, and the KerBy wordmark in every page's header is set in it). The original product page's explanatory figures live here. |
 | `/kerby/reference/` — Reference | What does this control do? | The wiki/reference layer: searchable topics, stable heading links, precise behaviour. |
 
 `/kerby/index.html` stays as the redirect: KerBy's release looks for the website by that file
