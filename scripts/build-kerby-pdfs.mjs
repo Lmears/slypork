@@ -91,6 +91,9 @@ const PRINT_CSS = `
     /* A signal chain split across sheets misdraws its joins, and each one fits on a page. */
     .kerby-prose > section:has(.kerby-flow-path) { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
+    /* An eyebrow and its title go to the next sheet together (Learn's tour heading, above the tall
+       full-window picture, left its eyebrow alone at the foot of a sheet). */
+    .kerby-article-heading { break-inside: avoid; }
     dl + p { break-before: avoid; }
     .pdf-cover { margin: 0 0 2.5rem; }
     .pdf-cover h1 { font-size: 2rem; margin: 0 0 .25rem; }
