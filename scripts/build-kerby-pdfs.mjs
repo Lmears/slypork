@@ -161,7 +161,7 @@ async function build(browser, base, doc) {
         });
         frame.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
         await Promise.all([...frame.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
-    }, { pages: doc.pages, title: doc.title, url: doc.url ?? 'slypork.net/kerby' });
+    }, { pages: doc.pages, title: doc.title, url: doc.url ?? 'kerby.slypork.net' });
 
     await page.addStyleTag({ content: PRINT_CSS });
     // Floating extras (the easter egg and the like) would print on every sheet.
