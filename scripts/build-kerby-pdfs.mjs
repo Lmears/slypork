@@ -47,6 +47,7 @@ const DOCS = [
             '/kerby/learn/layer-a-click/',
             '/kerby/learn/own-sounds/',
             '/kerby/learn/duck-your-mix/',
+            '/kerby/learn/separate-outputs/',
             '/kerby/reference/',
             '/kerby/reference/signal-flow/',
         ],
