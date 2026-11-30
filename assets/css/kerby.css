@@ -32,15 +32,6 @@
     .kerby-header { gap: .5rem; padding: 1.5rem .5rem .8rem; }
     .kerby-brand { font-size: 1.7rem; }
 }
-.kerby-hero { padding: 2.6rem 0 2.5rem; }
-.kerby-hero h1 { min-width: 0; margin: .8rem 0 1.2rem; }
-.kerby-hero h1 {
-    width: fit-content;
-    color: var(--kb-ink);
-    font-size: clamp(4.5rem, 9vw, 6.5rem);
-    font-weight: 500;
-    line-height: 1;
-}
 .kerby-eyebrow {
     color: var(--kb-ink);
     font-size: .75rem;
@@ -54,28 +45,10 @@
     line-height: 1.25;
     letter-spacing: -.025em;
 }
-.kerby-intro { max-width: 37rem; margin-top: 1.2rem; font-size: 1.125rem; }
-.kerby-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.7rem; }
-.kerby-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.3rem;
-    border: 1px solid var(--kb-ink);
-    border-radius: .35rem;
-    padding: .65rem 1rem;
-    background: var(--kb-ink);
-    color: var(--kb-panel);
-    font-size: .9rem;
-    font-weight: 500;
-    transition: transform .18s ease, box-shadow .18s ease;
-}
-.kerby-button:disabled { opacity: .6; }
-.kerby-button:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--kb-accent-line); }
 .kerby-text-link { font-size: 1rem; }
 .kerby-availability { margin-top: 1.1rem; color: var(--kb-muted); font-size: .78rem; }
 .kerby-availability > span { display: block; margin-top: .2rem; }
 .kerby-preview { margin: .4rem 0 0; }
-.kerby-section .kerby-preview { margin: 1.1rem 0; }
 .kerby-preview a { display: block; border-radius: var(--kb-image-radius); }
 .kerby-preview img {
     display: block;
@@ -86,25 +59,12 @@
 }
 .kerby-preview figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding-top: .7rem; color: var(--kb-muted); font-size: .75rem; }
 .kerby-preview figcaption a { padding: .35rem 0; margin: -.35rem 0; color: var(--kb-ink); }
-.kerby-section { padding: 2.7rem 0; border-bottom: .5px solid var(--kb-line); }
-.kerby-section h2 { margin: .45rem 0 1rem; font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 300; line-height: 1.25; letter-spacing: -.02em; }
-.kerby-section p:not(.kerby-eyebrow):not(.kerby-aside) { max-width: 39rem; font-size: 1.0625rem; }
-.kerby-play-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.5rem 0; }
-.kerby-play-modes h3 { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; font-size: .95rem; font-weight: 500; }
-.kerby-mode-selector { flex: 0 0 110px; }
-.kerby-mode-selector img { display: block; width: 110px; height: auto; clip-path: inset(5px 5px 6px 6px round 6px); }
-.kerby-aside { margin-top: 1.2rem; color: var(--kb-muted); font-size: .92rem; }
-.kerby-play-modes .kerby-aside { margin-top: .4rem; }
-.kerby-section p + p:not(.kerby-aside):not(.kerby-intro) { margin-top: .9rem; }
 .kerby-page :is(a, input):focus-visible { outline: 2px solid var(--kb-ink); outline-offset: 5px; }
 @media (max-width: 767px) {
     .kerby-page { margin: 0 .5rem; }
-    .kerby-hero { padding-top: 1.8rem; }
 }
 @media (max-width: 540px) {
-    .kerby-play-modes { grid-template-columns: 1fr; gap: 1.3rem; }
     .kerby-guide-list img { width: 6.5rem; }
-    .kerby-section { padding: 2.1rem 0; }
 }
 @media (prefers-color-scheme: dark) {
     .kerby-header { --kb-ink: #ffc2d1; }
@@ -290,8 +250,7 @@ kbd {
 .kerby-page :is(.kerby-next a, .kerby-guide-list a, .kerby-reference-map) { text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
-    .kerby-page a.link-underline, .kerby-page a strong, .kerby-button, .kerby-nav a { transition: none; }
-    .kerby-button:hover { transform: none; }
+    .kerby-page a.link-underline, .kerby-page a strong, .kerby-nav a { transition: none; }
 }
 
 /* DucKy borrows KerBy's layout in its own amber (DucKy's PluginEditor.cpp palettes). */
@@ -307,19 +266,6 @@ kbd {
         --kb-ink: #ffe0a8; --kb-accent: #ffb733; --kb-accent-line: #5e4f35; --kb-panel: #2a251c; --kb-muted: #bbb5aa;
     }
 }
-/* DucKy's Tempo/MIDI/KerBy pill is wider than KerBy's Live/Draw. */
-.ducky .kerby-mode-selector { flex-basis: 171px; }
-.ducky .kerby-mode-selector img { width: 171px; clip-path: inset(5px 2px 5px 3px round 6px); }
-/* Three triggers: one row with each pill over its heading, else one column. */
-.ducky .kerby-section { container-type: inline-size; }
-.ducky .kerby-play-modes { grid-template-columns: 1fr; gap: 1.3rem; }
-@container (min-width: 44rem) {
-    .ducky .kerby-play-modes { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .ducky .kerby-play-modes h3 { flex-direction: column; align-items: flex-start; }
-    .ducky .kerby-play-modes .kerby-mode-selector { flex-basis: auto; }
-}
-/* DucKy's page ends on a section, which the frame's own rule already closes. */
-.ducky .kerby-section:last-child { border-bottom: 0; }
 
 /* OrBy's card in its Lake inks: ink A, its text and grid mixes, and the paper (OrBy's Palette.h). */
 .kerby-page.orby {

@@ -33,7 +33,7 @@ const DOCS = [
     {
         file: 'DucKy Quick Start.pdf',
         title: 'DucKy Quick Start',
-        url: 'slypork.net/ducky',
+        url: 'ducky.slypork.net',
         pages: ['/ducky/quick-start/'],
     },
     {

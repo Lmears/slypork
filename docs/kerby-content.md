@@ -106,17 +106,18 @@ simplifying or redrawing the diagram.
   `scripts/build-kerby-pdfs.mjs` asks for reduced motion, and stops on an animation with no still,
   since a page prints an animated image's first frame. The PDFs keep dark screenshots on the light
   page whatever the machine's appearance; a PDF can't follow the reader's.
-- DucKy (`/ducky/`) is one page in KerBy's layout, recoloured by the `.ducky` class in
-  `kerby.css`. Its images use the same build, capture, pixel comparison and release publication
-  pipeline as KerBy's (`shared/scripts/site_images.py` and `site-release.sh` in slypork-plugins).
-  `DucKy/scripts/site-images.py` owns its recipes: the three-band 2x editor capture for
-  `DucKy_*mode.png`, widened to the shape of OrBy's shot so it fills its `/plugins/` card, and
-  the Tempo/MIDI/KerBy captures for the trigger pills. The guide's existing header and
-  thumbnails are kept as authored assets, outside regeneration. The editor harness
-  links the release's own library, so the generated images show what ships. `SLYPORK_SITE_ROOT`,
-  `DUCKY_SITE_ROOT` or the existing `KERBY_SITE_ROOT` points it here; `--stage <dir>` previews
-  without publishing.
-  Its hero's "Get DucKy" goes to `ducky.slypork.net`.
+- DucKy's own page is `ducky.slypork.net`. `/ducky/` redirects there (30 Nov 2026, as `/kerby/`
+  did: it had become a second copy of the shop page) and stays because DucKy's release looks
+  for the website by that file. DucKy's docs are `/ducky/quick-start/`, in KerBy's layout,
+  recoloured by the `.ducky` class in `kerby.css` (which `/plugins/`' DucKy card uses too); the
+  shop page's footer links it. Its images use the same build, capture, pixel comparison and
+  release publication pipeline as KerBy's (`shared/scripts/site_images.py` and `site-release.sh`
+  in slypork-plugins). `DucKy/scripts/site-images.py` owns its recipe: the three-band 2x editor
+  capture for `DucKy_*mode.png`, widened to the shape of OrBy's shot so it fills its `/plugins/`
+  card. The Duck your mix guide's header and thumbnails are kept as authored assets, outside
+  regeneration. The editor harness links the release's own library, so the generated images show
+  what ships. `SLYPORK_SITE_ROOT`, `DUCKY_SITE_ROOT` or the existing `KERBY_SITE_ROOT` points it
+  here; `--stage <dir>` previews without publishing.
 - OrBy has no page yet, only a card on `/plugins/`, hidden until KerBy is out (Companion's plan
   says when). The whole card links to `shop.slypork.net/subscribe`, Gumroad's follow
   page, as its last line says, and followers are emailed with `gumroad emails create --audience followers`. `OrBy_*mode.webp`
